@@ -11,7 +11,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       error: 'Method not allowed',
     });
   }
-  // console.log('API KEY EXISTS:', Boolean(process.env.GROQ_API_KEY));
+  console.log('API KEY EXISTS:', Boolean(process.env.GROQ_API_KEY));
 
   try {
     const { message } = req.body;
@@ -29,7 +29,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           content: message,
         },
       ],
-      model: 'llama-3.1-8b-instant',
+      model: 'openai/gpt-oss-20b',
       temperature: 1,
       max_completion_tokens: 2048,
       top_p: 1,

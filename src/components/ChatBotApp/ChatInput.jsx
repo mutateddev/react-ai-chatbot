@@ -41,11 +41,17 @@ const ChatInput = () => {
         }),
       });
 
-      const data = await res.json();
 
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to get AI response');
-      }
+if (!res.ok) {
+  const errorText = await res.text();
+
+  throw new Error(
+    `API Error ${res.status}: ${errorText || res.statusText}`,
+  );
+}
+
+const data = await res.json();
+
 
       sendMessage(buildMessage('response', data.message));
     } catch (err) {
